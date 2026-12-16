@@ -322,6 +322,195 @@
       outline: none;
     }
 
+    .theme-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--gold-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 4px;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--blush-soft);
+      border-color: var(--gold);
+      transform: scale(1.06);
+    }
+
+    /* =========================================================
+       Romantic Candlelight Dark Mode
+       ========================================================= */
+    [data-theme="dark"] {
+      --bg-cream: #171315;
+      --bg-card: #221C1F;
+      --bg-warm: #2A2226;
+      --blush: #6E454A;
+      --blush-soft: #312327;
+      --blush-deep: #C4878E;
+      --gold: #DFBC73;
+      --gold-light: #A98A4E;
+      --gold-dark: #E8CA89;
+      --charcoal: #F6EFEA;
+      --muted: #C4B4AD;
+      --border-soft: rgba(223, 188, 115, 0.22);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(160, 88, 98, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 88% 22%, rgba(223, 188, 115, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 78%, rgba(160, 88, 98, 0.14) 0%, transparent 48%);
+    }
+
+    [data-theme="dark"] .welcome-overlay {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(160, 88, 98, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 80% 80%, rgba(223, 188, 115, 0.14) 0%, transparent 45%);
+    }
+
+    [data-theme="dark"] .welcome-card,
+    [data-theme="dark"] .nav-pill {
+      background: rgba(34, 28, 31, 0.9);
+    }
+
+    [data-theme="dark"] .hero-medallion {
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.45),
+        0 0 0 8px rgba(34, 28, 31, 0.8);
+    }
+
+    [data-theme="dark"] .hero-medallion img,
+    [data-theme="dark"] .welcome-crest img {
+      border-color: #221C1F;
+    }
+
+    [data-theme="dark"] .unit-box {
+      background: #1B1618;
+      border-color: rgba(223, 188, 115, 0.2);
+    }
+
+    [data-theme="dark"] .unit-box.unit-sub {
+      background: #282124;
+      border-color: rgba(223, 188, 115, 0.22);
+    }
+
+    [data-theme="dark"] .section-band-soft {
+      background: linear-gradient(
+        180deg,
+        rgba(49, 35, 39, 0.45) 0%,
+        rgba(34, 28, 31, 0.65) 50%,
+        rgba(49, 35, 39, 0.45) 100%
+      );
+      border-color: rgba(223, 188, 115, 0.14);
+    }
+
+    [data-theme="dark"] .timeline-card.milestone-gold {
+      background: linear-gradient(145deg, #272023 0%, #2E2524 100%);
+      border-color: rgba(223, 188, 115, 0.42);
+    }
+
+    [data-theme="dark"] .polaroid-btn,
+    [data-theme="dark"] .scrapbook-card,
+    [data-theme="dark"] .lightbox-content {
+      background: #262023;
+      border-color: rgba(223, 188, 115, 0.28);
+    }
+
+    [data-theme="dark"] .scrapbook-card::before {
+      background: rgba(168, 102, 112, 0.48);
+      border-color: rgba(223, 188, 115, 0.28);
+    }
+
+    [data-theme="dark"] .scrapbook-card:nth-child(even)::before {
+      background: rgba(223, 188, 115, 0.34);
+    }
+
+    [data-theme="dark"] .envelope {
+      background: linear-gradient(160deg, #4D3439 0%, #3E292E 100%);
+    }
+
+    [data-theme="dark"] .envelope-pocket::before {
+      background: linear-gradient(135deg, #483035 0%, #3A262B 100%);
+    }
+
+    [data-theme="dark"] .envelope-pocket::after {
+      background: linear-gradient(225deg, #52383D 0%, #3D282D 100%);
+    }
+
+    [data-theme="dark"] .envelope-bottom-flap::before {
+      background: linear-gradient(to top, #442D32 0%, #563B40 100%);
+    }
+
+    [data-theme="dark"] .envelope-top-flap::before {
+      background: linear-gradient(to bottom, #5B3F44 0%, #462E33 100%);
+    }
+
+    [data-theme="dark"] .envelope-address-label {
+      color: #F6EFEA;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="dark"] .envelope-letter-preview {
+      background: #282124;
+      border-color: rgba(223, 188, 115, 0.4);
+    }
+
+    [data-theme="dark"] .stationery-paper {
+      background-color: #241E21;
+      background-image:
+        radial-gradient(rgba(223, 188, 115, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, #251F22 0%, #1E191B 100%);
+      border-color: rgba(223, 188, 115, 0.42);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 10px #241E21,
+        inset 0 0 0 11px rgba(223, 188, 115, 0.25);
+    }
+
+    [data-theme="dark"] .acrostic-initial {
+      background: linear-gradient(135deg, #3A292E 0%, #4A3339 100%);
+      border-color: rgba(223, 188, 115, 0.48);
+      color: #F2D79A;
+    }
+
+    [data-theme="dark"] .music-player {
+      background: rgba(34, 28, 31, 0.94);
+      border-color: rgba(223, 188, 115, 0.36);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="dark"] .password-input,
+    [data-theme="dark"] .wish-input,
+    [data-theme="dark"] .wish-textarea {
+      background: #1A1517;
+      color: var(--charcoal);
+    }
+
+    [data-theme="dark"] .password-input:focus,
+    [data-theme="dark"] .wish-input:focus,
+    [data-theme="dark"] .wish-textarea:focus {
+      background: #201A1D;
+    }
+
+    [data-theme="dark"] .wish-delete-btn:hover {
+      background: #472428;
+      border-color: #9E5258;
+      color: #F5B5B5;
+    }
+
+    [data-theme="dark"] footer {
+      background: linear-gradient(to top, rgba(49, 35, 39, 0.4), transparent);
+    }
+
     /* Hero Section */
     .hero {
       padding: 64px 0 56px;
@@ -1161,10 +1350,42 @@
       line-height: 1.65;
     }
 
+    .wish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .wish-author {
       font-family: var(--font-script);
       font-size: 1.35rem;
       color: var(--gold-dark);
+    }
+
+    .wish-delete-btn {
+      background: transparent;
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      color: var(--muted);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .wish-card:hover .wish-delete-btn,
+    .wish-delete-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .wish-delete-btn:hover {
+      background: #FCEAEA;
+      border-color: #DF9E9E;
+      color: #B44949;
     }
 
     .wish-form-card {
@@ -2169,6 +2390,28 @@
         <a href="#memories">Memories</a>
         <a href="#wishes">Wishes</a>
         <a href="#secret-letter">Letter</a>
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="themeToggleBtn"
+          aria-label="Switch to dark mode"
+          title="Toggle dark mode"
+        >
+          <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
       </div>
     </nav>
 
@@ -2838,13 +3081,6 @@
 
           <article class="wish-card">
             <p class="wish-text">
-              From UST AB Building in 1981 to 43 blessed years of marriage—your story (and Boom!) is our favorite love story of all time. Cheers to forever!
-            </p>
-            <span class="wish-author">&mdash; Your Loving Family</span>
-          </article>
-
-          <article class="wish-card">
-            <p class="wish-text">
               Wishing you both continued good health, endless laughter, and many more wonderful anniversaries together. We love you so much!
             </p>
             <span class="wish-author">&mdash; Always Grateful</span>
@@ -2938,8 +3174,8 @@
                 <div class="poem-line" style="--i: 1"><span class="acrostic-initial">A</span><span class="poem-rest">lways I have dreamt of someone like you</span></div>
                 <div class="poem-line" style="--i: 2"><span class="acrostic-initial">G</span><span class="poem-rest">one are those days</span></div>
                 <div class="poem-line" style="--i: 3"><span class="acrostic-initial">N</span><span class="poem-rest">ow that I have found you</span></div>
-                <div class="poem-line" style="--i: 4"><span class="acrostic-initial">E</span><span class="poem-rest">verybody says do not hurry</span></div>
-                <div class="poem-line" style="--i: 5"><span class="acrostic-initial">S</span><span class="poem-rest">till I say, I love you truly</span></div>
+                <div class="poem-line" style="--i: 4"><span class="acrostic-initial">E</span><span class="poem-rest">very time you are near</span></div>
+                <div class="poem-line" style="--i: 5"><span class="acrostic-initial">S</span><span class="poem-rest">hadows simply disappear.</span></div>
               </div>
 
               <div class="poem-stanza">
@@ -3681,6 +3917,32 @@
       photoLightbox.addEventListener('click', (e) => {
         if (e.target === photoLightbox) closeLightbox();
       });
+
+      // Touch swipe support for mobile photo browsing
+      let touchStartX = 0;
+      let touchStartY = 0;
+      photoLightbox.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.changedTouches && e.changedTouches.length === 1) {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+      photoLightbox.addEventListener(
+        'touchend',
+        (e) => {
+          if (!photoLightbox.classList.contains('active') || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            stepManually(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
       document.addEventListener('keydown', (e) => {
         if (!photoLightbox.classList.contains('active')) return;
         if (e.key === 'Escape') closeLightbox();
@@ -3787,7 +4049,7 @@
       const wishMessageInput = document.getElementById('wishMessageInput');
       const wishSubmitBtn = wishForm.querySelector('button[type="submit"]');
 
-      function appendWishCard(author, message) {
+      function appendWishCard(author, message, id, isLocalOnly) {
         const card = document.createElement('article');
         card.className = 'wish-card';
 
@@ -3795,12 +4057,59 @@
         p.className = 'wish-text';
         p.textContent = message;
 
+        const footer = document.createElement('div');
+        footer.className = 'wish-footer';
+
         const span = document.createElement('span');
         span.className = 'wish-author';
         span.textContent = `— ${author}`;
+        footer.appendChild(span);
+
+        if (id != null || isLocalOnly) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'wish-delete-btn';
+          delBtn.textContent = 'Delete';
+          delBtn.setAttribute('aria-label', `Delete wish from ${author}`);
+          delBtn.addEventListener('click', async () => {
+            const code = window.prompt('Enter passcode (MMDDYYYY) to delete this wish:');
+            if (!code) return;
+
+            if (id != null && !isLocalOnly) {
+              try {
+                const res = await fetch(`/api/wishes/${encodeURIComponent(id)}`, {
+                  method: 'DELETE',
+                  headers: { 'x-admin-code': code.trim() }
+                });
+                if (res.status === 401) {
+                  window.alert('Wrong passcode.');
+                  return;
+                }
+                if (!res.ok) throw new Error('Delete failed');
+                card.remove();
+              } catch (_) {
+                window.alert('Could not delete wish right now. Please try again.');
+              }
+            } else {
+              if (code.trim() !== SECRET_PASSWORD) {
+                window.alert('Wrong passcode.');
+                return;
+              }
+              try {
+                const saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
+                const updated = saved.filter(
+                  (item) => !(item.author === author && item.message === message)
+                );
+                localStorage.setItem(WISHES_KEY, JSON.stringify(updated));
+              } catch (_) {}
+              card.remove();
+            }
+          });
+          footer.appendChild(delBtn);
+        }
 
         card.appendChild(p);
-        card.appendChild(span);
+        card.appendChild(footer);
         wishesGrid.appendChild(card);
       }
 
@@ -3810,7 +4119,7 @@
           if (Array.isArray(saved)) {
             saved.forEach((item) => {
               if (item && item.author && item.message) {
-                appendWishCard(item.author, item.message);
+                appendWishCard(item.author, item.message, null, true);
               }
             });
           }
@@ -3827,7 +4136,7 @@
           if (Array.isArray(rows)) {
             rows.forEach((item) => {
               if (item && item.author && item.message) {
-                appendWishCard(item.author, item.message);
+                appendWishCard(item.author, item.message, item.id, false);
               }
             });
           }
@@ -3850,13 +4159,18 @@
         wishSubmitBtn.textContent = 'Posting...';
 
         let savedToServer = false;
+        let savedId = null;
         try {
           const res = await fetch('/api/wishes', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ author, message })
           });
-          savedToServer = res.ok;
+          if (res.ok) {
+            const data = await res.json();
+            savedId = data?.id ?? null;
+            savedToServer = true;
+          }
         } catch (_) {
           savedToServer = false;
         }
@@ -3871,7 +4185,7 @@
           }
         }
 
-        appendWishCard(author, message);
+        appendWishCard(author, message, savedId, !savedToServer);
         wishAuthorInput.value = '';
         wishMessageInput.value = '';
         wishSubmitBtn.disabled = false;
@@ -3944,6 +4258,39 @@
       });
 
       renderScrapbook();
+
+      /* =========================================================
+         11. Romantic Candlelight Dark Mode Toggle
+         ========================================================= */
+      const THEME_KEY = 'ajie_bobet_theme';
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const moonIcon = document.getElementById('moonIcon');
+      const sunIcon = document.getElementById('sunIcon');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        moonIcon.style.display = isDark ? 'none' : 'block';
+        sunIcon.style.display = isDark ? 'block' : 'none';
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggleBtn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          applyTheme(savedTheme);
+        }
+      } catch (_) {}
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const nextTheme = currentlyDark ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem(THEME_KEY, nextTheme);
+        } catch (_) {}
+      });
     })();
   </script>
 </body>

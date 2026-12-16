@@ -77,6 +77,34 @@ app.post('/api/wishes', async (req, res) => {
   }
 });
 
+// Delete a saved wish (protected by admin code, defaults to 12161983)
+app.delete('/api/wishes/:id', async (req, res) => {
+  if (!pool) {
+    return res.status(503).json({ error: 'Database not configured' });
+  }
+  const expectedCode = process.env.ADMIN_CODE || '12161983';
+  const providedCode = String(req.headers['x-admin-code'] || '').trim();
+  if (providedCode !== expectedCode) {
+    return res.status(401).json({ error: 'Invalid passcode.' });
+  }
+
+  const wishId = Number(req.params.id);
+  if (!Number.isInteger(wishId) || wishId <= 0) {
+    return res.status(400).json({ error: 'Invalid wish ID.' });
+  }
+
+  try {
+    const result = await pool.query('DELETE FROM wishes WHERE id = $1 RETURNING id', [wishId]);
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: 'Wish not found.' });
+    }
+    res.json({ deleted: true, id: wishId });
+  } catch (err) {
+    console.error('Error deleting wish:', err);
+    res.status(500).json({ error: 'Failed to delete wish' });
+  }
+});
+
 // Serve static assets only (avoid exposing server files or .env)
 app.use('/images', express.static(path.join(__dirname, 'images')));
 app.use('/audio', express.static(path.join(__dirname, 'audio')));
