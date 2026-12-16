@@ -271,6 +271,8 @@
     .nav-pill {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 4px;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
@@ -1217,6 +1219,96 @@
       margin-top: 30px;
     }
 
+    /* Guest Photo Upload Card */
+    .upload-memory-card {
+      max-width: 620px;
+      margin: 34px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .upload-memory-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--charcoal);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .upload-memory-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px dashed rgba(197, 160, 89, 0.55);
+      border-radius: 14px;
+      background: var(--bg-cream);
+      padding: 18px 14px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--gold-dark);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .upload-dropzone:hover {
+      background: var(--blush-soft);
+      border-color: var(--gold);
+    }
+
+    .upload-dropzone input[type="file"] {
+      display: none;
+    }
+
+    .upload-preview-wrap {
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .upload-preview-wrap.has-image {
+      display: block;
+    }
+
+    .upload-preview-wrap img {
+      max-height: 170px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      object-fit: cover;
+    }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+    }
+
+    .scrapbook-delete-btn {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .upload-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer Share Button */
+    .footer-share-wrap {
+      margin-top: 16px;
+    }
+
     .scrapbook-card:nth-child(odd) {
       transform: rotate(-1deg);
     }
@@ -1448,7 +1540,8 @@
       .modal-backdrop,
       .lightbox-backdrop,
       footer,
-      .letter-section .section-header {
+      .letter-section .section-header,
+      #surprises {
         display: none !important;
       }
       .letter-section {
@@ -2099,6 +2192,207 @@
       transform: translateY(0);
     }
 
+    /* Interactive Anniversary Surprises (Scratch Card + 43 Cake) */
+    .surprises-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 920px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .surprise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px 26px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .surprise-badge {
+      display: inline-block;
+      background: var(--blush-soft);
+      color: var(--gold-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    .surprise-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--charcoal);
+      line-height: 1.25;
+    }
+
+    .surprise-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    /* 1. Gold-Foil Scratch-Off Card */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: 196px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 10px 26px rgba(138, 107, 79, 0.14);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .scratch-reveal {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #FFFDF9 0%, #FCEFEF 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px;
+      text-align: center;
+    }
+
+    [data-theme="dark"] .scratch-reveal {
+      background: linear-gradient(145deg, #2A2226 0%, #38272C 100%);
+    }
+
+    .scratch-reveal-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .scratch-reveal-title {
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .scratch-reveal-msg {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.65s ease;
+    }
+
+    #scratchCanvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 2. Interactive 43rd Anniversary Cake */
+    .cake-stage {
+      position: relative;
+      width: 220px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cake-svg {
+      width: 210px;
+      height: 190px;
+      overflow: visible;
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 1.1s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame-2 {
+      animation-delay: 0.25s;
+    }
+
+    .candle-glow {
+      transition: opacity 0.4s ease;
+    }
+
+    .smoke-wisp {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .cake-stage.blown-out .candle-flame,
+    .cake-stage.blown-out .candle-glow {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    .cake-stage.blown-out .smoke-wisp {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.06, 0.96) rotate(2deg); }
+      100% { transform: scale(0.97, 1.07) rotate(-1deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.75; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.35); }
+    }
+
+    .cake-wish-msg {
+      min-height: 24px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--gold-dark);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .cake-wish-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .surprises-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -2366,6 +2660,7 @@
         <a href="#memories">Memories</a>
         <a href="#wishes">Wishes</a>
         <a href="#secret-letter">Letter</a>
+        <a href="#surprises">Surprises</a>
         <button
           type="button"
           class="theme-toggle-btn"
@@ -3033,6 +3328,51 @@
             Show All 25 Memories &#x2728;
           </button>
         </div>
+
+        <!-- Guest Photo Memory Upload Form -->
+        <div class="upload-memory-card">
+          <h3>Share a Photo Memory &#x1F4F7;</h3>
+          <p class="upload-memory-sub">Have a favorite photo with Ma'am Ajie &amp; Sir Bobet? Add it to their anniversary Polaroid album!</p>
+          <form class="wish-form" id="memoryUploadForm">
+            <label class="upload-dropzone" for="memoryFileInput">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span id="uploadDropLabel" style="font-weight: 700; font-size: 0.9rem;">Tap to choose a photo from your phone or computer</span>
+              <input type="file" id="memoryFileInput" accept="image/*" required />
+            </label>
+            <div class="upload-preview-wrap" id="uploadPreviewWrap">
+              <img id="uploadPreviewImg" src="" alt="Selected memory preview" />
+            </div>
+            <div class="upload-row">
+              <input
+                type="text"
+                id="memoryTitleInput"
+                class="wish-input"
+                placeholder="Photo title (e.g., Family Dinner)"
+                maxlength="60"
+                required
+              />
+              <input
+                type="text"
+                id="memoryYearInput"
+                class="wish-input"
+                placeholder="Year / Label (e.g., 2026)"
+                maxlength="30"
+              />
+            </div>
+            <input
+              type="text"
+              id="memoryCaptionInput"
+              class="wish-input"
+              placeholder="Short caption or sweet note (optional)"
+              maxlength="160"
+            />
+            <button type="submit" class="btn-primary" id="memorySubmitBtn">Add Photo to Album &#x2728;</button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -3186,6 +3526,111 @@
       </div>
     </section>
 
+    <!-- Interactive Anniversary Surprises Section -->
+    <section id="surprises">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">A Little Extra Magic</p>
+          <h2 class="section-title">Anniversary Surprises</h2>
+          <p class="section-desc">
+            Two sweet interactive keepsakes made especially for Ma'am Ajie &amp; Sir Bobet&rsquo;s 43rd celebration.
+          </p>
+        </div>
+
+        <div class="surprises-grid">
+          <!-- Surprise 1: Gold-Foil Scratch-Off Card -->
+          <article class="surprise-card">
+            <span class="surprise-badge">&#x2728; Surprise #1</span>
+            <h3>Gold-Foil Scratch Card</h3>
+            <p class="surprise-sub">Rub the shimmering gold foil with your finger or mouse to uncover a hidden anniversary note.</p>
+
+            <div class="scratch-stage">
+              <div class="scratch-reveal">
+                <span class="scratch-reveal-tag">December 16, 2026 &bull; 43rd Anniversary</span>
+                <p class="scratch-reveal-title">Still You, Always You &#x1F48D;</p>
+                <p class="scratch-reveal-msg">
+                  43 wonderful years of marriage, 45 years of love&mdash;and through every season, it&rsquo;s still you. Happy 43rd Anniversary!
+                </p>
+              </div>
+              <canvas id="scratchCanvas" aria-label="Scratch off gold foil to reveal surprise message"></canvas>
+            </div>
+
+            <button type="button" class="btn-soft" id="resetScratchBtn">
+              &#x1FA99; Reset Gold Foil
+            </button>
+          </article>
+
+          <!-- Surprise 2: Make a Wish & Blow Out the 43 Candles Cake -->
+          <article class="surprise-card">
+            <span class="surprise-badge">&#x1F382; Surprise #2</span>
+            <h3>43rd Anniversary Cake</h3>
+            <p class="surprise-sub">Make a special wish together, then tap the cake or button below to blow out the candles!</p>
+
+            <div
+              class="cake-stage"
+              id="cakeStage"
+              role="button"
+              tabindex="0"
+              aria-label="Blow out the 43rd anniversary cake candles"
+            >
+              <svg class="cake-svg" viewBox="0 0 220 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Candle Glow Halos -->
+                <circle class="candle-glow" cx="92" cy="26" r="20" fill="#F3D88B" opacity="0.32"/>
+                <circle class="candle-glow" cx="128" cy="26" r="20" fill="#F3D88B" opacity="0.32"/>
+
+                <!-- Smoke wisps (appear when blown out) -->
+                <path class="smoke-wisp" d="M92 34 C88 26, 96 20, 91 12" stroke="#B8ADA8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path class="smoke-wisp" d="M128 34 C124 26, 132 20, 127 12" stroke="#B8ADA8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+                <!-- Candle Flames -->
+                <g class="candle-flame" style="transform-origin: 92px 38px;">
+                  <path d="M92 14 C86 24, 86 33, 92 37 C98 33, 98 24, 92 14 Z" fill="#F5A623"/>
+                  <path d="M92 22 C89 27, 89 32, 92 35 C95 32, 95 27, 92 22 Z" fill="#FFF3B0"/>
+                </g>
+                <g class="candle-flame candle-flame-2" style="transform-origin: 128px 38px;">
+                  <path d="M128 14 C122 24, 122 33, 128 37 C134 33, 134 24, 128 14 Z" fill="#F5A623"/>
+                  <path d="M128 22 C125 27, 125 32, 128 35 C131 32, 131 27, 128 22 Z" fill="#FFF3B0"/>
+                </g>
+
+                <!-- Candles ("4" and "3" gold candles) -->
+                <rect x="86" y="38" width="12" height="32" rx="4" fill="#E6CA82" stroke="#C5A059" stroke-width="1.5"/>
+                <rect x="122" y="38" width="12" height="32" rx="4" fill="#E6CA82" stroke="#C5A059" stroke-width="1.5"/>
+                <text x="92" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#7D5C22">4</text>
+                <text x="128" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13" fill="#7D5C22">3</text>
+
+                <!-- Top Cake Tier -->
+                <rect x="58" y="68" width="104" height="44" rx="12" fill="#FCEAEA" stroke="#DF9E9E" stroke-width="2"/>
+                <path d="M58 80 Q71 91 84 80 Q97 91 110 80 Q123 91 136 80 Q149 91 162 80 L162 68 L58 68 Z" fill="#FFFDF9"/>
+                <circle cx="84" cy="96" r="3" fill="#C5A059"/>
+                <circle cx="110" cy="96" r="3" fill="#C5A059"/>
+                <circle cx="136" cy="96" r="3" fill="#C5A059"/>
+
+                <!-- Bottom Cake Tier -->
+                <rect x="34" y="110" width="152" height="54" rx="14" fill="#F4D3D3" stroke="#C5A059" stroke-width="2"/>
+                <path d="M34 124 Q50 136 66 124 Q82 136 98 124 Q114 136 130 124 Q146 136 162 124 Q174 134 186 124 L186 110 L34 110 Z" fill="#FFFDF9"/>
+                <!-- Gold pearls -->
+                <circle cx="58" cy="144" r="3.5" fill="#C5A059"/>
+                <circle cx="84" cy="144" r="3.5" fill="#C5A059"/>
+                <circle cx="110" cy="144" r="3.5" fill="#C5A059"/>
+                <circle cx="136" cy="144" r="3.5" fill="#C5A059"/>
+                <circle cx="162" cy="144" r="3.5" fill="#C5A059"/>
+
+                <!-- Cake Stand Plate -->
+                <ellipse cx="110" cy="168" rx="92" ry="11" fill="#EFE4D6" stroke="#C5A059" stroke-width="1.8"/>
+                <path d="M92 178 L128 178 L134 188 L86 188 Z" fill="#E2CB9B" stroke="#C5A059" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+            <p class="cake-wish-msg" id="cakeWishMsg">May all your 43rd Anniversary wishes come true! &#x1F495;&#x2728;</p>
+
+            <button type="button" class="btn-primary" id="blowCandlesBtn" style="max-width: 280px;">
+              &#x1F382; Make a Wish &amp; Blow Out Candles
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer>
       <div class="footer-heart" aria-hidden="true">
@@ -3197,6 +3642,11 @@
         December 16, 1983 &ndash; Forever &bull; Happy Anniversary, Ma'am Ajie &amp; Sir Bobet!
       </p>
       <p class="footer-sub">Made with love for your 43rd Wedding Anniversary</p>
+      <div class="footer-share-wrap">
+        <button type="button" class="btn-soft" id="shareSiteBtn">
+          &#x1F48C; Share This Celebration
+        </button>
+      </div>
     </footer>
   </div>
 
@@ -3993,9 +4443,11 @@
       const slideshowProgressTrack = document.getElementById('slideshowProgressTrack');
       const slideshowProgressBar = document.getElementById('slideshowProgressBar');
 
-      const scrapbookTriggers = Array.from(document.querySelectorAll('#scrapbookGrid .scrapbook-photo-btn'));
+      function getScrapbookTriggers() {
+        return Array.from(document.querySelectorAll('#scrapbookGrid .scrapbook-photo-btn'));
+      }
       const timelineTriggers = Array.from(document.querySelectorAll('.polaroid-btn'));
-      let activePhotoList = scrapbookTriggers;
+      let activePhotoList = getScrapbookTriggers();
       let currentPhotoIndex = 0;
 
       const SLIDE_DURATION_MS = 3800;
@@ -4091,16 +4543,24 @@
         photoLightbox.setAttribute('aria-hidden', 'true');
       }
 
-      scrapbookTriggers.forEach((btn, idx) => {
-        btn.addEventListener('click', () => openLightboxAt(scrapbookTriggers, idx, false));
-      });
+      function bindScrapbookTrigger(btn) {
+        if (!btn || btn.dataset.lbBound) return;
+        btn.dataset.lbBound = '1';
+        btn.addEventListener('click', () => {
+          const list = getScrapbookTriggers();
+          const idx = list.indexOf(btn);
+          openLightboxAt(list, idx >= 0 ? idx : 0, false);
+        });
+      }
+
+      getScrapbookTriggers().forEach(bindScrapbookTrigger);
 
       timelineTriggers.forEach((btn, idx) => {
         btn.addEventListener('click', () => openLightboxAt(timelineTriggers, idx, false));
       });
 
       watchSlideshowBtn.addEventListener('click', () => {
-        openLightboxAt(scrapbookTriggers, 0, true);
+        openLightboxAt(getScrapbookTriggers(), 0, true);
       });
 
       slideshowToggleBtn.addEventListener('click', () => {
@@ -4408,28 +4868,46 @@
       });
 
       /* =========================================================
-         10. Scrapbook Filters & Collapsible "Show All" Toggle
+         10. Scrapbook Filters, Collapsible Toggle & Guest Photo Uploads
          ========================================================= */
-      const scrapbookCards = Array.from(document.querySelectorAll('#scrapbookGrid .scrapbook-card'));
+      const scrapbookGrid = document.getElementById('scrapbookGrid');
       const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
       const toggleMemoriesBtn = document.getElementById('toggleMemoriesBtn');
       const scrapbookMoreWrap = document.getElementById('scrapbookMoreWrap');
 
-      // Tag each card by category automatically based on its year label
-      scrapbookCards.forEach((card) => {
+      function getScrapbookCards() {
+        return Array.from(document.querySelectorAll('#scrapbookGrid .scrapbook-card'));
+      }
+
+      function tagScrapbookCard(card) {
         const yearText = (card.querySelector('.scrapbook-year')?.textContent || '').trim();
         card.dataset.category = yearText.includes('2009') ? '2009' : 'recent';
-      });
+      }
+
+      getScrapbookCards().forEach(tagScrapbookCard);
 
       let activeFilter = 'all';
       let isExpanded = false;
       const INITIAL_VISIBLE = 9;
 
+      function updateFilterCounts() {
+        const cards = getScrapbookCards();
+        const total = cards.length;
+        const count2009 = cards.filter((c) => c.dataset.category === '2009').length;
+        const countRecent = total - count2009;
+        filterPills.forEach((pill) => {
+          if (pill.dataset.filter === 'all') pill.textContent = `All (${total})`;
+          if (pill.dataset.filter === '2009') pill.textContent = `2009 Throwbacks (${count2009})`;
+          if (pill.dataset.filter === 'recent') pill.textContent = `Travels & Moments (${countRecent})`;
+        });
+      }
+
       function renderScrapbook() {
+        const cards = getScrapbookCards();
         let shownCount = 0;
         let matchingCount = 0;
 
-        scrapbookCards.forEach((card) => {
+        cards.forEach((card) => {
           const matches = activeFilter === 'all' || card.dataset.category === activeFilter;
           if (!matches) {
             card.classList.add('is-hidden');
@@ -4443,6 +4921,8 @@
             shownCount++;
           }
         });
+
+        updateFilterCounts();
 
         if (activeFilter === 'all' && matchingCount > INITIAL_VISIBLE) {
           scrapbookMoreWrap.style.display = 'block';
@@ -4471,7 +4951,264 @@
         renderScrapbook();
       });
 
-      renderScrapbook();
+      // Guest Photo Upload (Neon Postgres via /api/memories + localStorage fallback)
+      const MEMORIES_KEY = 'ajie_bobet_43rd_memories';
+      const memoryUploadForm = document.getElementById('memoryUploadForm');
+      const memoryFileInput = document.getElementById('memoryFileInput');
+      const uploadDropLabel = document.getElementById('uploadDropLabel');
+      const uploadPreviewWrap = document.getElementById('uploadPreviewWrap');
+      const uploadPreviewImg = document.getElementById('uploadPreviewImg');
+      const memoryTitleInput = document.getElementById('memoryTitleInput');
+      const memoryYearInput = document.getElementById('memoryYearInput');
+      const memoryCaptionInput = document.getElementById('memoryCaptionInput');
+      const memorySubmitBtn = document.getElementById('memorySubmitBtn');
+
+      let pendingCompressedImage = '';
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Could not read file'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.onload = () => {
+              const MAX_DIM = 960;
+              let w = img.width;
+              let h = img.height;
+              if (w > MAX_DIM || h > MAX_DIM) {
+                if (w >= h) {
+                  h = Math.round((h * MAX_DIM) / w);
+                  w = MAX_DIM;
+                } else {
+                  w = Math.round((w * MAX_DIM) / h);
+                  h = MAX_DIM;
+                }
+              }
+              const off = document.createElement('canvas');
+              off.width = w;
+              off.height = h;
+              const oCtx = off.getContext('2d');
+              oCtx.drawImage(img, 0, 0, w, h);
+              resolve(off.toDataURL('image/jpeg', 0.8));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function prependGuestMemoryCard(item, isLocalOnly) {
+        const card = document.createElement('article');
+        card.className = 'scrapbook-card';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'scrapbook-photo-btn';
+        btn.setAttribute('data-lightbox-src', item.image_data);
+        btn.setAttribute('data-lightbox-caption', item.caption || item.title);
+
+        const img = document.createElement('img');
+        img.src = item.image_data;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        btn.appendChild(img);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'scrapbook-title';
+        h3.textContent = item.title;
+
+        const yearP = document.createElement('p');
+        yearP.className = 'scrapbook-year';
+        yearP.textContent = item.year_label || 'Guest Memory';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'wish-delete-btn scrapbook-delete-btn';
+        delBtn.textContent = 'Delete';
+        delBtn.setAttribute('aria-label', `Delete photo ${item.title}`);
+        delBtn.addEventListener('click', async () => {
+          const code = window.prompt('Enter passcode (MMDDYYYY) to delete this photo:');
+          if (!code) return;
+
+          if (item.id != null && !isLocalOnly) {
+            try {
+              const res = await fetch(`/api/memories/${encodeURIComponent(item.id)}`, {
+                method: 'DELETE',
+                headers: { 'x-admin-code': code.trim() }
+              });
+              if (res.status === 401) {
+                window.alert('Wrong passcode.');
+                return;
+              }
+              if (!res.ok) throw new Error('Delete failed');
+              card.remove();
+              renderScrapbook();
+            } catch (_) {
+              window.alert('Could not delete photo right now.');
+            }
+          } else {
+            if (code.trim() !== SECRET_PASSWORD) {
+              window.alert('Wrong passcode.');
+              return;
+            }
+            try {
+              const saved = JSON.parse(localStorage.getItem(MEMORIES_KEY) || '[]');
+              const updated = saved.filter(
+                (m) => !(m.title === item.title && m.image_data === item.image_data)
+              );
+              localStorage.setItem(MEMORIES_KEY, JSON.stringify(updated));
+            } catch (_) {}
+            card.remove();
+            renderScrapbook();
+          }
+        });
+
+        card.appendChild(btn);
+        card.appendChild(h3);
+        card.appendChild(yearP);
+        card.appendChild(delBtn);
+
+        tagScrapbookCard(card);
+        scrapbookGrid.prepend(card);
+        bindScrapbookTrigger(btn);
+      }
+
+      function loadLocalMemories() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(MEMORIES_KEY) || '[]');
+          if (Array.isArray(saved)) {
+            saved.forEach((item) => {
+              if (item && item.title && item.image_data) {
+                prependGuestMemoryCard(item, true);
+              }
+            });
+          }
+        } catch (_) {}
+      }
+
+      async function loadGuestMemories() {
+        try {
+          const res = await fetch('/api/memories', { headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('API unavailable');
+          const rows = await res.json();
+          if (Array.isArray(rows)) {
+            rows.slice().reverse().forEach((item) => {
+              if (item && item.title && item.image_data) {
+                prependGuestMemoryCard(item, false);
+              }
+            });
+          }
+        } catch (_) {
+          loadLocalMemories();
+        }
+        renderScrapbook();
+      }
+
+      memoryFileInput.addEventListener('change', async () => {
+        const file = memoryFileInput.files && memoryFileInput.files[0];
+        if (!file) return;
+        uploadDropLabel.textContent = 'Preparing photo...';
+        try {
+          pendingCompressedImage = await compressImageFile(file);
+          uploadPreviewImg.src = pendingCompressedImage;
+          uploadPreviewWrap.classList.add('has-image');
+          uploadDropLabel.textContent = `Selected: ${file.name} (tap to change)`;
+        } catch (_) {
+          pendingCompressedImage = '';
+          uploadPreviewWrap.classList.remove('has-image');
+          uploadDropLabel.textContent = 'Could not load that image. Please choose another.';
+        }
+      });
+
+      memoryUploadForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = memoryTitleInput.value.trim();
+        const year_label = memoryYearInput.value.trim() || 'Guest Memory';
+        const caption = memoryCaptionInput.value.trim() || `${title} — shared with love`;
+        if (!title || !pendingCompressedImage) {
+          window.alert('Please choose a photo and enter a title first.');
+          return;
+        }
+
+        const originalText = memorySubmitBtn.innerHTML;
+        memorySubmitBtn.disabled = true;
+        memorySubmitBtn.textContent = 'Uploading...';
+
+        let savedToServer = false;
+        let savedRecord = { title, year_label, caption, image_data: pendingCompressedImage };
+
+        try {
+          const res = await fetch('/api/memories', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(savedRecord)
+          });
+          if (res.ok) {
+            savedRecord = await res.json();
+            savedToServer = true;
+          }
+        } catch (_) {
+          savedToServer = false;
+        }
+
+        if (!savedToServer) {
+          try {
+            const saved = JSON.parse(localStorage.getItem(MEMORIES_KEY) || '[]');
+            saved.push(savedRecord);
+            localStorage.setItem(MEMORIES_KEY, JSON.stringify(saved));
+          } catch (_) {}
+        }
+
+        prependGuestMemoryCard(savedRecord, !savedToServer);
+        renderScrapbook();
+        memoryUploadForm.reset();
+        pendingCompressedImage = '';
+        uploadPreviewWrap.classList.remove('has-image');
+        uploadDropLabel.textContent = 'Tap to choose a photo from your phone or computer';
+        memorySubmitBtn.disabled = false;
+        memorySubmitBtn.innerHTML = originalText;
+        launchCelebration();
+      });
+
+      loadGuestMemories();
+
+      /* =========================================================
+         14. One-Tap Share This Celebration Button
+         ========================================================= */
+      const shareSiteBtn = document.getElementById('shareSiteBtn');
+      if (shareSiteBtn) {
+        shareSiteBtn.addEventListener('click', async () => {
+          const shareUrl = window.location.origin.startsWith('http')
+            ? window.location.origin + '/'
+            : 'https://surprise-anniversary-uw8f.onrender.com/';
+          const shareData = {
+            title: "Happy 43rd Wedding Anniversary, Ma'am Ajie & Sir Bobet!",
+            text: "Celebrate Ma'am Ajie & Sir Bobet's 43rd Wedding Anniversary (Dec 16, 1983 – Forever)! 💕",
+            url: shareUrl
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (_) {
+              // User cancelled native share or unavailable
+            }
+          }
+
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            const orig = shareSiteBtn.innerHTML;
+            shareSiteBtn.innerHTML = '&#x2705; Link Copied! &#x1F495;';
+            setTimeout(() => {
+              shareSiteBtn.innerHTML = orig;
+            }, 2200);
+          } catch (_) {
+            window.prompt('Copy this celebration link:', shareUrl);
+          }
+        });
+      }
 
       /* =========================================================
          11. Romantic Candlelight Dark Mode Toggle
@@ -4504,6 +5241,151 @@
         try {
           localStorage.setItem(THEME_KEY, nextTheme);
         } catch (_) {}
+      });
+
+      /* =========================================================
+         12. Surprise #1: Gold-Foil Scratch-Off Card
+         ========================================================= */
+      const scratchCanvas = document.getElementById('scratchCanvas');
+      const resetScratchBtn = document.getElementById('resetScratchBtn');
+
+      if (scratchCanvas) {
+        const sCtx = scratchCanvas.getContext('2d');
+        let isScratching = false;
+        let isRevealed = false;
+        let scratchMoves = 0;
+
+        function paintGoldFoil() {
+          const rect = scratchCanvas.getBoundingClientRect();
+          const w = Math.max(300, Math.floor(rect.width || 350));
+          const h = Math.max(180, Math.floor(rect.height || 196));
+          scratchCanvas.width = w;
+          scratchCanvas.height = h;
+          scratchCanvas.classList.remove('revealed');
+          isRevealed = false;
+          scratchMoves = 0;
+
+          sCtx.globalCompositeOperation = 'source-over';
+          const grad = sCtx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#E8D090');
+          grad.addColorStop(0.35, '#C8A35B');
+          grad.addColorStop(0.65, '#E4C986');
+          grad.addColorStop(1, '#B58D42');
+          sCtx.fillStyle = grad;
+          sCtx.fillRect(0, 0, w, h);
+
+          // Subtle shimmering foil speckles
+          for (let i = 0; i < 160; i++) {
+            sCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(130,96,36,0.14)';
+            sCtx.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 2, 2 + Math.random() * 2);
+          }
+
+          // Etched prompt text on foil
+          sCtx.fillStyle = 'rgba(255, 250, 238, 0.95)';
+          sCtx.font = '700 18px "Playfair Display", Georgia, serif';
+          sCtx.textAlign = 'center';
+          sCtx.textBaseline = 'middle';
+          sCtx.fillText('Scratch to Reveal Surprise ✨', w / 2, h / 2 - 10);
+          sCtx.font = '600 13px "Quicksand", sans-serif';
+          sCtx.fillStyle = 'rgba(255, 250, 238, 0.85)';
+          sCtx.fillText('Use your finger or mouse', w / 2, h / 2 + 16);
+        }
+
+        function scratchAt(clientX, clientY) {
+          if (isRevealed) return;
+          const rect = scratchCanvas.getBoundingClientRect();
+          const x = ((clientX - rect.left) / rect.width) * scratchCanvas.width;
+          const y = ((clientY - rect.top) / rect.height) * scratchCanvas.height;
+
+          sCtx.globalCompositeOperation = 'destination-out';
+          sCtx.beginPath();
+          sCtx.arc(x, y, 24, 0, Math.PI * 2);
+          sCtx.fill();
+
+          scratchMoves++;
+          if (scratchMoves % 12 === 0) {
+            checkScratchPercent();
+          }
+        }
+
+        function checkScratchPercent() {
+          try {
+            const pixels = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+            let cleared = 0;
+            const total = pixels.length / 4;
+            for (let i = 3; i < pixels.length; i += 16) {
+              if (pixels[i] === 0) cleared++;
+            }
+            if (cleared / (total / 4) > 0.42) {
+              isRevealed = true;
+              scratchCanvas.classList.add('revealed');
+              launchCelebration();
+            }
+          } catch (_) {}
+        }
+
+        scratchCanvas.addEventListener('pointerdown', (e) => {
+          isScratching = true;
+          scratchCanvas.setPointerCapture(e.pointerId);
+          scratchAt(e.clientX, e.clientY);
+        });
+
+        scratchCanvas.addEventListener('pointermove', (e) => {
+          if (!isScratching) return;
+          scratchAt(e.clientX, e.clientY);
+        });
+
+        const endScratch = () => {
+          if (!isScratching) return;
+          isScratching = false;
+          if (!isRevealed) checkScratchPercent();
+        };
+
+        scratchCanvas.addEventListener('pointerup', endScratch);
+        scratchCanvas.addEventListener('pointercancel', endScratch);
+        resetScratchBtn.addEventListener('click', paintGoldFoil);
+
+        paintGoldFoil();
+      }
+
+      /* =========================================================
+         13. Surprise #2: Blow Out the 43rd Anniversary Candles
+         ========================================================= */
+      const cakeStage = document.getElementById('cakeStage');
+      const blowCandlesBtn = document.getElementById('blowCandlesBtn');
+      const cakeWishMsg = document.getElementById('cakeWishMsg');
+      let candlesBlown = false;
+
+      function launchFireworksShow() {
+        // Multi-burst champagne-gold & blush celebration fireworks
+        const bursts = [0, 320, 660];
+        bursts.forEach((delay) => {
+          setTimeout(() => {
+            launchCelebration();
+          }, delay);
+        });
+      }
+
+      function toggleCandles() {
+        candlesBlown = !candlesBlown;
+        cakeStage.classList.toggle('blown-out', candlesBlown);
+        cakeWishMsg.classList.toggle('visible', candlesBlown);
+
+        if (candlesBlown) {
+          blowCandlesBtn.innerHTML = '&#x2728; Relight Candles';
+          launchFireworksShow();
+        } else {
+          blowCandlesBtn.innerHTML = '&#x1F382; Make a Wish &amp; Blow Out Candles';
+        }
+      }
+
+      blowCandlesBtn.addEventListener('click', toggleCandles);
+      cakeStage.addEventListener('click', toggleCandles);
+      cakeStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCandles();
+        }
       });
     })();
   </script>
