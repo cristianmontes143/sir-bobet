@@ -3778,17 +3778,8 @@
       enterSilentBtn.addEventListener('click', () => dismissWelcome(false));
 
       /* =========================================================
-         9. Family Wishes Wall (Supabase Cloud Sync + localStorage fallback)
-         =========================================================
-         To share wishes across ALL devices when deployed on Render:
-         1. Create a free project at https://supabase.com
-         2. Run the SQL snippet to create the `wishes` table
-         3. Paste your Project URL and Anon Key below
-      */
-      const SUPABASE_URL = '';      // e.g. 'https://your-project-id.supabase.co'
-      const SUPABASE_ANON_KEY = ''; // paste your Supabase anon/publishable key here
-      const HAS_CLOUD_DB = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
-
+         9. Family Wishes Wall (Neon Postgres via /api/wishes + localStorage fallback)
+         ========================================================= */
       const WISHES_KEY = 'ajie_bobet_43rd_wishes';
       const wishesGrid = document.getElementById('wishesGrid');
       const wishForm = document.getElementById('wishForm');
@@ -3829,21 +3820,9 @@
       }
 
       async function loadWishes() {
-        if (!HAS_CLOUD_DB) {
-          loadLocalWishes();
-          return;
-        }
         try {
-          const res = await fetch(
-            `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/wishes?select=author,message&order=created_at.asc`,
-            {
-              headers: {
-                apikey: SUPABASE_ANON_KEY,
-                Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-              }
-            }
-          );
-          if (!res.ok) throw new Error('Failed to load wishes');
+          const res = await fetch('/api/wishes', { headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('API unavailable');
           const rows = await res.json();
           if (Array.isArray(rows)) {
             rows.forEach((item) => {
@@ -3853,6 +3832,7 @@
             });
           }
         } catch (_) {
+          // Fallback to localStorage when viewing without the Node server (e.g. Laragon/file)
           loadLocalWishes();
         }
       }
@@ -3869,26 +3849,19 @@
         wishSubmitBtn.disabled = true;
         wishSubmitBtn.textContent = 'Posting...';
 
-        let savedToCloud = false;
-        if (HAS_CLOUD_DB) {
-          try {
-            const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/wishes`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                apikey: SUPABASE_ANON_KEY,
-                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-                Prefer: 'return=minimal'
-              },
-              body: JSON.stringify({ author, message })
-            });
-            savedToCloud = res.ok;
-          } catch (_) {
-            savedToCloud = false;
-          }
+        let savedToServer = false;
+        try {
+          const res = await fetch('/api/wishes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ author, message })
+          });
+          savedToServer = res.ok;
+        } catch (_) {
+          savedToServer = false;
         }
 
-        if (!savedToCloud) {
+        if (!savedToServer) {
           try {
             const saved = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
             saved.push({ author, message });
