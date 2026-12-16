@@ -3029,9 +3029,10 @@
           <div class="video-frame-wrap">
             <video
               id="anniversaryVideo"
-              src="video/anniversary-video.mp4"
+              src="video/anniversary-video.mp4?v=2"
               poster="images/memory-blossoms.jpg"
               controls
+              muted
               playsinline
               preload="metadata"
             >
@@ -4752,14 +4753,20 @@
       loveSongAudio.addEventListener('play', () => syncMusicUI(true));
       loveSongAudio.addEventListener('pause', () => syncMusicUI(false));
 
-      // Pause background love song automatically when watching the tribute video
+      // Keep tribute video muted and play "Through the Years" as its soundtrack
       const anniversaryVideo = document.getElementById('anniversaryVideo');
       if (anniversaryVideo) {
-        anniversaryVideo.addEventListener('play', () => {
-          if (!loveSongAudio.paused) {
-            loveSongAudio.pause();
-            syncMusicUI(false);
+        anniversaryVideo.muted = true;
+        anniversaryVideo.volume = 0;
+        anniversaryVideo.addEventListener('volumechange', () => {
+          if (!anniversaryVideo.muted || anniversaryVideo.volume > 0) {
+            anniversaryVideo.muted = true;
+            anniversaryVideo.volume = 0;
           }
+        });
+        anniversaryVideo.addEventListener('play', () => {
+          anniversaryVideo.muted = true;
+          playLoveSongNow();
         });
       }
 
