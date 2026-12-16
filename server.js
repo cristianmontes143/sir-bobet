@@ -188,6 +188,7 @@ app.delete('/api/memories/:id', async (req, res) => {
 // Serve static assets only (avoid exposing server files or .env)
 app.use('/images', express.static(path.join(__dirname, 'images')));
 app.use('/audio', express.static(path.join(__dirname, 'audio')));
+app.use('/video', express.static(path.join(__dirname, 'video')));
 
 app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));

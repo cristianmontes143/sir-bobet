@@ -1134,6 +1134,49 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Featured Anniversary Video Tribute Frame */
+    .video-tribute-card {
+      max-width: 780px;
+      margin: 0 auto 44px;
+      background: var(--bg-card);
+      border: 1px solid rgba(197, 160, 89, 0.36);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 20px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #171315;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+    }
+
+    .video-frame-wrap video {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+      object-fit: contain;
+      background: #171315;
+    }
+
+    .video-tribute-caption {
+      margin-top: 14px;
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--gold-dark);
+      line-height: 1.2;
+    }
+
+    .video-tribute-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     /* Memories Scrapbook Section */
     .scrapbook-filters {
       display: flex;
@@ -2977,8 +3020,25 @@
           <p class="section-eyebrow">Treasured Keepsakes</p>
           <h2 class="section-title">Moments Through the Years</h2>
           <p class="section-desc">
-            A cozy Polaroid scrapbook of cherished memories—tap any photo to view it up close.
+            A cozy Polaroid scrapbook and special video tribute celebrating 43 wonderful years together.
           </p>
+        </div>
+
+        <!-- Featured Anniversary Video Tribute -->
+        <div class="video-tribute-card">
+          <div class="video-frame-wrap">
+            <video
+              id="anniversaryVideo"
+              src="video/anniversary-video.mp4"
+              poster="images/memory-blossoms.jpg"
+              controls
+              playsinline
+              preload="metadata"
+            >
+              Your browser does not support playing this video.
+            </video>
+          </div>
+          <p class="video-tribute-caption">43 Years of Love</p>
         </div>
 
         <div class="scrapbook-filters" role="tablist" aria-label="Filter memories">
@@ -4691,6 +4751,17 @@
 
       loveSongAudio.addEventListener('play', () => syncMusicUI(true));
       loveSongAudio.addEventListener('pause', () => syncMusicUI(false));
+
+      // Pause background love song automatically when watching the tribute video
+      const anniversaryVideo = document.getElementById('anniversaryVideo');
+      if (anniversaryVideo) {
+        anniversaryVideo.addEventListener('play', () => {
+          if (!loveSongAudio.paused) {
+            loveSongAudio.pause();
+            syncMusicUI(false);
+          }
+        });
+      }
 
       /* =========================================================
          8. Welcome Celebration Overlay
