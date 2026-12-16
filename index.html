@@ -223,38 +223,14 @@
       color: var(--charcoal);
     }
 
-    /* Ambient Floating Hearts & Sparkles Background */
-    .ambient-bg {
+    /* Interactive Starlight & Golden-Thread Background Canvas */
+    #interactiveBgCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 0;
-      overflow: hidden;
-    }
-
-    .ambient-particle {
-      position: absolute;
-      bottom: -40px;
-      opacity: 0;
-      animation: floatUp linear infinite;
-      will-change: transform, opacity;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.45;
-      }
-      80% {
-        opacity: 0.35;
-      }
-      100% {
-        transform: translateY(-110vh) translateX(var(--drift, 24px)) rotate(var(--rot, 25deg)) scale(1.05);
-        opacity: 0;
-      }
     }
 
     /* Confetti Canvas */
@@ -1459,7 +1435,7 @@
         background: #FFFFFF !important;
       }
       .welcome-overlay,
-      .ambient-bg,
+      #interactiveBgCanvas,
       #celebrationCanvas,
       .top-nav,
       header.hero,
@@ -2347,7 +2323,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .ambient-bg {
+      #interactiveBgCanvas {
         display: none;
       }
     }
@@ -2375,8 +2351,8 @@
     </div>
   </div>
 
-  <!-- Subtle Floating Hearts & Sparkles Background -->
-  <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+  <!-- Interactive Starlight & Golden-Thread Background -->
+  <canvas id="interactiveBgCanvas" aria-hidden="true"></canvas>
 
   <!-- Celebration Confetti Canvas -->
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
@@ -3473,39 +3449,277 @@
       setInterval(() => updateCounters(true), 1000);
 
       /* =========================================================
-         2. Ambient Floating Hearts & Sparkles
+         2. Interactive "Golden Thread & Love Constellation" Background
          ========================================================= */
-      function initAmbientParticles() {
-        const container = document.getElementById('ambientBg');
-        if (!container) return;
+      function initInteractiveBackground() {
+        const bgCanvas = document.getElementById('interactiveBgCanvas');
+        if (!bgCanvas) return;
+        const bgCtx = bgCanvas.getContext('2d');
+        if (!bgCtx) return;
 
-        const heartSVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
-        const sparkleSVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>`;
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
 
-        const colors = ['#F4D3D3', '#E8B8B8', '#C5A059', '#E2CB9B'];
-        const count = window.innerWidth < 600 ? 12 : 20;
+        let width = 0;
+        let height = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement('span');
-          el.className = 'ambient-particle';
-          const isHeart = i % 2 === 0;
-          const size = isHeart ? 12 + Math.random() * 14 : 10 + Math.random() * 10;
-
-          el.innerHTML = isHeart ? heartSVG : sparkleSVG;
-          el.style.width = `${size}px`;
-          el.style.height = `${size}px`;
-          el.style.left = `${Math.random() * 100}%`;
-          el.style.color = colors[i % colors.length];
-          el.style.animationDuration = `${14 + Math.random() * 14}s`;
-          el.style.animationDelay = `${-Math.random() * 24}s`;
-          el.style.setProperty('--drift', `${(Math.random() - 0.5) * 70}px`);
-          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
-
-          container.appendChild(el);
+        function resizeBg() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          bgCanvas.width = Math.floor(width * dpr);
+          bgCanvas.height = Math.floor(height * dpr);
+          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
+        resizeBg();
+        window.addEventListener('resize', resizeBg);
+
+        const pointer = { x: -9999, y: -9999, active: false };
+        let lastScrollY = window.scrollY || 0;
+        let scrollVelocity = 0;
+
+        // Ambient floating constellation nodes (hearts, 4-point stars, soft dots)
+        const nodeCount = width < 640 ? 22 : 38;
+        const nodes = [];
+        for (let i = 0; i < nodeCount; i++) {
+          const kindRoll = Math.random();
+          const kind = kindRoll < 0.3 ? 'heart' : kindRoll < 0.62 ? 'star' : 'dot';
+          const depth = 0.45 + Math.random() * 0.85;
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.34 * depth,
+            vy: (-0.12 - Math.random() * 0.22) * depth,
+            size: kind === 'heart' ? 5.5 + Math.random() * 4.5 : kind === 'star' ? 4.5 + Math.random() * 4 : 2.2 + Math.random() * 2.5,
+            kind,
+            depth,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.015 + Math.random() * 0.02,
+            rotation: (Math.random() - 0.5) * 0.5
+          });
+        }
+
+        // Cute burst sparkles & mini hearts on tap/click anywhere
+        const tapBursts = [];
+        function spawnTapBloom(x, y) {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const colors = isDark
+            ? ['#F2D79A', '#E5A9AE', '#F7E7C4', '#D9949C']
+            : ['#C5A059', '#E6A8AD', '#DFB970', '#F0BFC2'];
+          const count = 8;
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const speed = 0.8 + Math.random() * 1.9;
+            tapBursts.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 0.6,
+              size: 4.5 + Math.random() * 4.5,
+              kind: i % 2 === 0 ? 'heart' : 'star',
+              color: colors[i % colors.length],
+              alpha: 0.85,
+              decay: 0.018 + Math.random() * 0.012,
+              rotation: (Math.random() - 0.5) * 0.8
+            });
+          }
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        }, { passive: true });
+
+        window.addEventListener('pointerleave', () => {
+          pointer.active = false;
+          pointer.x = -9999;
+          pointer.y = -9999;
+        });
+
+        window.addEventListener('pointerdown', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+          spawnTapBloom(e.clientX, e.clientY);
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+          const currentY = window.scrollY || 0;
+          scrollVelocity = Math.max(-24, Math.min(24, currentY - lastScrollY));
+          lastScrollY = currentY;
+        }, { passive: true });
+
+        function drawMiniHeart(ctx2d, x, y, size, rot, color, alpha) {
+          ctx2d.save();
+          ctx2d.translate(x, y);
+          ctx2d.rotate(rot);
+          ctx2d.globalAlpha = alpha;
+          ctx2d.fillStyle = color;
+          ctx2d.beginPath();
+          const top = size * 0.3;
+          ctx2d.moveTo(0, top);
+          ctx2d.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, top);
+          ctx2d.bezierCurveTo(-size / 2, (size + top) / 2, 0, (size + top) / 1.12, 0, size);
+          ctx2d.bezierCurveTo(0, (size + top) / 1.12, size / 2, (size + top) / 2, size / 2, top);
+          ctx2d.bezierCurveTo(size / 2, 0, 0, 0, 0, top);
+          ctx2d.closePath();
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+
+        function drawMiniStar(ctx2d, x, y, size, rot, color, alpha) {
+          ctx2d.save();
+          ctx2d.translate(x, y);
+          ctx2d.rotate(rot);
+          ctx2d.globalAlpha = alpha;
+          ctx2d.fillStyle = color;
+          ctx2d.beginPath();
+          const inner = size * 0.34;
+          for (let i = 0; i < 8; i++) {
+            const r = i % 2 === 0 ? size : inner;
+            const a = (i * Math.PI) / 4;
+            const px = Math.cos(a) * r;
+            const py = Math.sin(a) * r;
+            if (i === 0) ctx2d.moveTo(px, py);
+            else ctx2d.lineTo(px, py);
+          }
+          ctx2d.closePath();
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+
+        function renderBgFrame() {
+          bgCtx.clearRect(0, 0, width, height);
+
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const goldColor = isDark ? '#E8CA89' : '#C5A059';
+          const blushColor = isDark ? '#E5A9AE' : '#E3A4A8';
+          const lineRGB = isDark ? '232, 202, 137' : '197, 160, 89';
+          const blushLineRGB = isDark ? '229, 169, 174' : '223, 158, 158';
+
+          // Soft cursor aura glow
+          if (pointer.active) {
+            const aura = bgCtx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 135);
+            aura.addColorStop(0, isDark ? 'rgba(232, 202, 137, 0.12)' : 'rgba(244, 211, 211, 0.26)');
+            aura.addColorStop(1, 'rgba(244, 211, 211, 0)');
+            bgCtx.fillStyle = aura;
+            bgCtx.beginPath();
+            bgCtx.arc(pointer.x, pointer.y, 135, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+
+          scrollVelocity *= 0.86;
+          const connectDist = width < 640 ? 105 : 140;
+          const pointerDist = width < 640 ? 125 : 175;
+
+          // Update node positions with gentle parallax & cursor magnetism
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.phase += n.twinkleSpeed;
+            n.x += n.vx + Math.sin(n.phase * 0.7) * 0.14;
+            n.y += n.vy - scrollVelocity * 0.18 * n.depth;
+
+            if (pointer.active) {
+              const dx = pointer.x - n.x;
+              const dy = pointer.y - n.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 18 && dist < pointerDist) {
+                const pull = (1 - dist / pointerDist) * 0.018;
+                n.x += dx * pull;
+                n.y += dy * pull;
+              }
+            }
+
+            // Wrap seamlessly around viewport edges
+            if (n.y < -20) n.y = height + 20;
+            if (n.y > height + 20) n.y = -20;
+            if (n.x < -20) n.x = width + 20;
+            if (n.x > width + 20) n.x = -20;
+          }
+
+          // Draw delicate "Golden Thread of Destiny" lines between nearby nodes
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < connectDist) {
+                const alpha = (1 - d / connectDist) * (isDark ? 0.2 : 0.16);
+                bgCtx.strokeStyle = `rgba(${lineRGB}, ${alpha.toFixed(3)})`;
+                bgCtx.lineWidth = 0.9;
+                bgCtx.beginPath();
+                bgCtx.moveTo(a.x, a.y);
+                bgCtx.lineTo(b.x, b.y);
+                bgCtx.stroke();
+              }
+            }
+
+            // Connect nearby charms to cursor with soft blush-gold thread
+            if (pointer.active) {
+              const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+              if (dp < pointerDist) {
+                const alpha = (1 - dp / pointerDist) * (isDark ? 0.32 : 0.28);
+                bgCtx.strokeStyle = `rgba(${blushLineRGB}, ${alpha.toFixed(3)})`;
+                bgCtx.lineWidth = 1.1;
+                bgCtx.beginPath();
+                bgCtx.moveTo(a.x, a.y);
+                bgCtx.lineTo(pointer.x, pointer.y);
+                bgCtx.stroke();
+              }
+            }
+          }
+
+          // Draw each floating charm
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const twinkle = 0.55 + 0.45 * Math.sin(n.phase);
+            const alpha = (isDark ? 0.32 : 0.28) + twinkle * 0.28;
+
+            if (n.kind === 'heart') {
+              drawMiniHeart(bgCtx, n.x, n.y - n.size * 0.5, n.size, n.rotation + Math.sin(n.phase) * 0.12, blushColor, alpha);
+            } else if (n.kind === 'star') {
+              drawMiniStar(bgCtx, n.x, n.y, n.size, n.phase * 0.25, goldColor, alpha);
+            } else {
+              bgCtx.save();
+              bgCtx.globalAlpha = alpha * 0.9;
+              bgCtx.fillStyle = goldColor;
+              bgCtx.beginPath();
+              bgCtx.arc(n.x, n.y, n.size, 0, Math.PI * 2);
+              bgCtx.fill();
+              bgCtx.restore();
+            }
+          }
+
+          // Draw & update tap/click heart-and-starlight blooms
+          for (let i = tapBursts.length - 1; i >= 0; i--) {
+            const b = tapBursts[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= 0.96;
+            b.vy = b.vy * 0.96 - 0.015;
+            b.alpha -= b.decay;
+
+            if (b.alpha <= 0) {
+              tapBursts.splice(i, 1);
+              continue;
+            }
+
+            if (b.kind === 'heart') {
+              drawMiniHeart(bgCtx, b.x, b.y, b.size, b.rotation, b.color, b.alpha);
+            } else {
+              drawMiniStar(bgCtx, b.x, b.y, b.size * 0.85, b.rotation, b.color, b.alpha);
+            }
+          }
+
+          requestAnimationFrame(renderBgFrame);
+        }
+
+        requestAnimationFrame(renderBgFrame);
       }
 
-      initAmbientParticles();
+      initInteractiveBackground();
 
       /* =========================================================
          3. Timeline Scroll Reveal
